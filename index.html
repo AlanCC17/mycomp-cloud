@@ -1,629 +1,568 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyComp Cloud Connection Test</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f7a">
+<title>MyComp Cloud V1.0 RC - V1.5 Core</title>
 <style>
-* {
-  box-sizing: border-box;
-}
+:root{--navy:#173f7a;--blue:#0b5ea8;--cyan:#00a8c8;--green:#188b49;--red:#ea0016;--yellow:#f5a623;--violet:#6c3ca7;--ink:#14212f;--muted:#64748b;--line:#d8e1ec;--panel:#fff;--bg:#f3f6fa;--soft:#eef3f8;--shadow:0 8px 25px rgba(21,48,78,.08);--radius:14px}
+*{box-sizing:border-box}html{height:100%;background:var(--bg)}body{height:100%;margin:0;font:14px/1.4 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr)}button,input,select,textarea{font:inherit}button{cursor:pointer}.colorbar{height:6px;background:linear-gradient(90deg,#9b1b30 0 8%,#ea0016 8% 17%,#6c3ca7 17% 29%,#273c89 29% 42%,#0b5ea8 42% 53%,#168aad 53% 64%,#00a8c8 64% 75%,#009b62 75% 86%,#78be20 86% 94%,#198754 94%)}
+.header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(16,40,70,.05)}.header-main{max-width:1500px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:12px}.brand{display:flex;align-items:center;min-width:230px}.brandmark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800;margin-right:10px}.brand h1{font-size:20px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px}.head-actions{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px;font-weight:650}.btn:hover{background:#f7f9fc}.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.btn.danger{background:#fff;color:var(--red);border-color:#efb8bd}.btn.small{padding:5px 8px;font-size:12px}.backup-pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-weight:650}.backup-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(234,0,22,.1)}.backup-pill.green .dot{background:#149447;box-shadow:0 0 0 3px rgba(20,148,71,.12)}.backup-pill.yellow .dot{background:#e69a00;box-shadow:0 0 0 3px rgba(230,154,0,.13)}.backup-pill.red .dot{background:var(--red)}.backup-pill small{display:block;color:var(--muted);font-weight:500;font-size:10px}
+main{width:100%;height:100%;max-width:1500px;margin:0 auto;padding:12px 18px 22px;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(240px,1.45fr) auto minmax(170px,.85fr);gap:9px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0}.stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:11px;padding:7px 12px;min-height:58px}.stat:nth-child(2){border-left-color:var(--cyan)}.stat:nth-child(3){border-left-color:var(--blue)}.stat:nth-child(4){border-left-color:var(--red)}.stat:nth-child(5){border-left-color:var(--green)}.stat label{font-size:11px;color:var(--muted)}.stat b{display:block;font-size:21px;margin-top:1px}.topgrid{display:grid;grid-template-columns:minmax(380px,.95fr) minmax(520px,1.55fr);gap:12px;align-items:stretch;min-height:0}.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}.topgrid>.panel{height:100%;display:flex;flex-direction:column;min-height:0}.panel-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:4px}.panel-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:7px;flex:0 0 auto}.panel-title h2,.section-title h2{font-size:18px;margin:0}.panel-title p,.section-title p{margin:2px 0 0;color:var(--muted);font-size:11px}.panel-title .right{margin-left:auto;display:flex;gap:6px}.subhead{display:flex;align-items:center;margin:7px 0 5px;font-weight:750}.subhead span{color:var(--muted);font-weight:500;margin-left:4px}.subhead .limit{margin-left:auto;background:var(--soft);border-radius:999px;padding:3px 7px;font-size:10px;color:var(--muted)}
+.focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.task-card{position:relative;border:1px solid var(--line);border-left:4px solid var(--cat,#173f7a);border-radius:9px;background:#fff;padding:8px 28px 8px 35px;min-width:0;transition:.15s}.task-card:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(20,40,70,.08)}.task-card.overdue{border-right:3px solid var(--red)}.task-card h3{font-size:13px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-card .open{position:absolute;right:7px;top:7px;border:0;background:transparent;color:var(--muted);font-size:16px}.complete-check{position:absolute;left:9px;top:10px;width:17px;height:17px;accent-color:var(--green)}.meta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--muted);font-size:10px}.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:var(--soft);padding:2px 6px;font-size:10px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chip.priority-high{background:#fee8ea;color:#a80010}.chip.priority-medium{background:#fff0cf;color:#8a5100}.chip.priority-low{background:#e7f3ff;color:#165d99}.tagchip{color:#fff}.empty{border:1px dashed #cbd8e6;border-radius:9px;text-align:center;color:var(--muted);font-size:11px;padding:14px}.compact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.show-more{width:100%;margin-top:7px;border:0;background:var(--soft);padding:7px;border-radius:8px;color:var(--navy);font-weight:700}
+.horizon-controls{display:flex;gap:5px}.seg{border:1px solid var(--line);padding:5px 8px;background:#fff;font-weight:700}.seg:first-child{border-radius:7px 0 0 7px}.seg:last-child{border-radius:0 7px 7px 0}.seg.active{background:var(--navy);color:#fff;border-color:var(--navy)}.horizon{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}.period-nav{display:flex;align-items:center;gap:6px;padding:2px 0 8px;flex:0 0 auto}.period-nav strong{min-width:150px;text-align:center;color:var(--navy)}.period-nav .today{margin-left:auto}.icon-btn{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-size:17px;font-weight:800;display:grid;place-items:center}.icon-btn:hover{background:var(--soft)}.horizon-scroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-gutter:stable}.gantt{min-width:650px}.gantt-head,.gantt-row{display:grid;grid-template-columns:190px repeat(var(--units),minmax(20px,1fr));align-items:center}.gantt-head{font-size:9px;color:var(--muted);margin-bottom:3px;position:sticky;top:0;background:#fff;z-index:4}.gantt-label{padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}.gantt-cell{height:25px;border-left:1px solid #e5ebf3;background:#f8fafc;grid-row:1}.gantt-row{position:relative;margin-bottom:3px;min-height:25px}.gantt-row>.gantt-label{grid-row:1}.gantt-bar{grid-column:var(--start)/span var(--span);grid-row:1;align-self:center;height:17px;border-radius:5px;background:var(--cat);color:#fff;font-size:9px;line-height:17px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}.gantt-bar.continues-before{border-left:4px double rgba(255,255,255,.9)}.gantt-bar.continues-after{border-right:4px double rgba(255,255,255,.9)}.gantt-empty{color:var(--muted);text-align:center;padding:32px}
+.section-title{display:flex;align-items:end;margin:0 2px}.section-title .right{margin-left:auto}.workstreams{display:grid;grid-template-columns:repeat(5,minmax(175px,1fr));gap:10px;align-items:stretch;min-height:0;height:100%;overflow:hidden}.stream{background:#fff;border:1px solid var(--line);border-top:5px solid var(--cat);border-radius:12px;padding:8px;min-width:0;height:100%;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0}.stream-head{display:flex;align-items:center;margin-bottom:5px;flex:0 0 auto}.stream-head h3{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.count{margin-left:auto;background:var(--soft);min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font-size:10px}.stream-list{display:grid;gap:4px;overflow:hidden;min-height:0;flex:1;align-content:start}.stream-item{position:relative;background:#f7f9fc;border-radius:8px;padding:5px 24px 5px 8px;border:1px solid #edf1f6;min-height:32px}.stream-item:hover{border-color:#bfcddd}.stream-item b{display:block;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stream-item small{display:block;color:var(--muted);font-size:9px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stream-item .open{position:absolute;right:5px;top:5px;border:0;background:transparent;color:var(--muted)}.stream-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;flex:0 0 auto}.stream-actions.single{grid-template-columns:1fr}.stream-actions button{width:100%;background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px;font-weight:700;font-size:10px}.stream-actions .view-all{color:var(--navy);background:var(--soft)}.stream .empty{padding:9px 6px}.workstream-all-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.workstream-summary{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--muted);font-size:12px}.workstream-summary .swatch{flex:0 0 auto}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,25,45,.54);padding:22px;overflow:auto}.modal.open{display:flex}.dialog{width:min(760px,100%);margin:auto;background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}.dialog.wide{width:min(1100px,100%)}.dialog-head{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:19px;margin:0}.dialog-head button{margin-left:auto;border:0;background:transparent;font-size:22px;color:var(--muted)}.dialog-body{padding:16px 18px;max-height:72vh;overflow:auto}.dialog-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);background:#f8fafc}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.field{display:flex;flex-direction:column;gap:4px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{border:1px solid #bdcad9;border-radius:8px;padding:9px;background:#fff;color:var(--ink);width:100%}.field textarea{resize:vertical;min-height:70px}.type-switch{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:3px;border-radius:9px}.type-switch button{border:0;background:transparent;border-radius:7px;padding:8px;font-weight:700}.type-switch button.active{background:#fff;color:var(--navy);box-shadow:0 2px 7px rgba(20,40,70,.12)}.tag-picker{display:flex;gap:6px;flex-wrap:wrap}.tag-option{border:2px solid transparent;border-radius:999px;padding:4px 9px;color:#fff;font-size:11px}.tag-option.selected{border-color:#162536;box-shadow:0 0 0 2px #fff inset}.help{font-size:10px;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}.history-table{width:100%;border-collapse:collapse;min-width:850px}.history-table th{position:sticky;top:0;background:#eef3f8;text-align:left;font-size:11px;padding:9px;border-bottom:1px solid var(--line)}.history-table td{padding:9px;border-bottom:1px solid #e9eef4;font-size:12px;vertical-align:middle}.history-table tr:hover td{background:#fafcff}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:10px}.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:8px}.category-row,.tag-row{display:grid;grid-template-columns:26px 1fr 110px auto;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eef2f6}.swatch{width:20px;height:20px;border-radius:6px;background:var(--color)}.manage-add{display:grid;grid-template-columns:1fr 110px auto;gap:8px;margin-top:12px}.manage-add input{border:1px solid var(--line);border-radius:8px;padding:8px}.manage-add input[type=color]{padding:2px;width:100%}.tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:transparent;padding:8px 12px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}.tabs button.active{color:var(--navy);border-bottom-color:var(--navy)}
+.project-summary{display:grid;grid-template-columns:1fr 150px;gap:15px}.progress{height:9px;background:var(--soft);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:var(--pct)}.linked-head{display:flex;align-items:center;margin:15px 0 7px}.linked-head h3{margin:0;font-size:15px}.linked-head button{margin-left:auto}.linked-list{display:grid;gap:6px}.linked-item{display:grid;grid-template-columns:25px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);padding:8px;border-radius:9px}.linked-item.done{opacity:.64}.linked-item.done b{text-decoration:line-through}.project-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);opacity:0;background:#14212f;color:#fff;padding:10px 15px;border-radius:9px;z-index:200;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.2)}.toast.show{transform:translate(-50%,0);opacity:1}.hidden{display:none!important}
+@media(max-width:920px){html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;display:block}main{display:block;height:auto;overflow:visible;padding-bottom:28px}.stats,.topgrid,.section-title,.workstreams{margin-bottom:12px}.topgrid{grid-template-columns:1fr}.topgrid>.panel{height:clamp(360px,58vh,620px)}.workstreams{grid-template-columns:repeat(3,1fr);height:auto;overflow:visible}.stream{height:260px}.stats{grid-template-columns:repeat(3,1fr)}.head-actions .optional-label{display:none}}
+@media(max-width:700px){.header-main{padding:8px 10px}.brand{min-width:0}.brand small{display:none}.head-actions{gap:4px}.btn{padding:7px 8px}.backup-pill small,.backup-pill .backup-title{display:none}main{padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}.focus-grid,.compact-list,.workstream-all-grid{grid-template-columns:1fr}.workstreams{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.filters{grid-template-columns:1fr}.project-summary{grid-template-columns:1fr}.modal{padding:8px}.dialog-body{padding:13px}.category-row,.tag-row{grid-template-columns:24px 1fr 80px auto}}
+@media(max-width:430px){.workstreams{grid-template-columns:1fr}.brand h1{font-size:17px}.brandmark{width:32px;height:32px}.stats{gap:6px}.stat{min-height:58px}.stat b{font-size:20px}}
 
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #f3f6fa;
-  color: #243349;
-  margin: 0;
-  padding: 20px;
-}
+/* Operational baseline: adaptive capacity, tables, and drag-and-drop */
+.focus-grid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}.focus-drop-zone{border:2px solid transparent;border-radius:11px;padding:0 3px 5px;transition:.15s}.focus-drop-zone.drop-ready{border-color:var(--cyan);background:#eefbfe}.task-card[draggable="true"],.stream-item[draggable="true"]{cursor:grab}.task-card.dragging,.stream-item.dragging{opacity:.42}.task-card.drop-ready,.stream-item.drop-ready{outline:2px dashed var(--cyan);outline-offset:2px;background:#eefbfe}.stream-item[hidden]{display:none}.list-filters{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:8px;margin-bottom:10px}.list-filters input,.list-filters select{border:1px solid var(--line);border-radius:8px;padding:8px}.all-table{min-width:1040px}.all-table .actions{display:flex;gap:4px;white-space:nowrap}.schedule-dialog{width:min(470px,100%)}.drag-hint{color:var(--muted);font-size:9px}.drop-project{box-shadow:0 0 0 2px rgba(0,168,200,.18)}
+@media(max-width:700px){.list-filters{grid-template-columns:1fr}}
+.mycomp-signature{position:fixed;right:12px;bottom:2px;z-index:20;color:#8b95a5;font-size:8.5px;line-height:1.12;text-align:right;letter-spacing:.01em;pointer-events:none;user-select:none;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+@media(max-width:700px){.mycomp-signature{right:8px;bottom:3px;font-size:8px}}
 
-.container {
-  max-width: 800px;
-  margin: auto;
-}
+/* MyComp Cloud V1.0 RC */
+.backup-pill.gray .dot{background:#94a3b8;box-shadow:0 0 0 3px rgba(148,163,184,.14)}
+.backup-pill.blue .dot{background:var(--blue);box-shadow:0 0 0 3px rgba(11,94,168,.13)}
+.cloud-box{border:1px solid var(--line);border-radius:11px;padding:12px;background:#f8fafc;margin-bottom:12px}
+.cloud-box h3{margin:0 0 6px;font-size:14px}.cloud-box p{margin:4px 0;color:var(--muted);font-size:11px}
+.cloud-actions{display:flex;gap:7px;flex-wrap:wrap}.cloud-status{border-radius:9px;padding:10px 12px;margin:10px 0;background:#eef3f8;color:#334155;font-size:12px;overflow-wrap:anywhere}
+.cloud-status.success{background:#e8f6ee;color:#126d38}.cloud-status.warning{background:#fff4d6;color:#805400}.cloud-status.error{background:#fee8ea;color:#9d0010}.cloud-status.info{background:#e8f2fb;color:#124f83}
+.cloud-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.cloud-summary div{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px}.cloud-summary b{display:block;font-size:11px}.cloud-summary span{display:block;color:var(--muted);font-size:10px;margin-top:2px;overflow-wrap:anywhere}
+.cloud-warning{border-left:4px solid var(--yellow);background:#fff8e8;padding:9px 11px;border-radius:7px;font-size:11px;margin:10px 0}
+@media(max-width:700px){.cloud-summary{grid-template-columns:1fr}.cloud-actions .btn{flex:1 1 145px}.cloud-pill small,.cloud-pill .cloud-title{display:none}}
 
-header {
-  background: #17365d;
-  color: white;
-  padding: 25px;
-  border-radius: 12px;
-}
-
-h1 {
-  margin: 0;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 18px;
-  box-shadow: 0 2px 8px #00000012;
-}
-
-button {
-  background: #1266a3;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  padding: 12px 16px;
-  margin: 5px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.secondary {
-  background: #e5edf5;
-  color: #23415c;
-}
-
-input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #aab9c8;
-  border-radius: 7px;
-  margin: 10px 0;
-}
-
-pre {
-  background: #f4f6f9;
-  padding: 15px;
-  border-radius: 8px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-#status {
-  background: #eef3f9;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 15px;
-  overflow-wrap: anywhere;
-}
-
-.note {
-  font-size: 13px;
-  color: #64748b;
-}
-
-@media(max-width: 500px) {
-  button {
-    width: 100%;
-    margin: 5px 0;
-  }
-}
 </style>
 </head>
-
 <body>
+<div class="colorbar"></div>
+<header class="header"><div class="header-main">
+  <div class="brand"><div class="brandmark">MC</div><div><h1>MyComp <small style="display:inline">V1.5 Cloud RC</small></h1><small>Capture quickly | prioritize clearly | sync safely</small></div></div>
+  <div class="head-actions">
+    <button id="cloudIndicator" class="backup-pill gray cloud-pill" title="Open Google Drive synchronization" onclick="openCloud()"><span class="dot"></span><span><span class="cloud-title">Cloud disconnected</span><small id="cloudTime">Connect Google</small></span></button>
+    <button id="backupIndicator" class="backup-pill red" title="Save As JSON backup"><span class="dot"></span><span><span class="backup-title">Backup recommended</span><small id="backupTime">No backup yet</small></span></button>
+    <button class="btn" onclick="openHistory()">History</button>
+    <button class="btn" onclick="openManage()">Manage</button>
+    <button class="btn optional-label" onclick="exportBackup()">Save As</button>
+    <button class="btn optional-label" onclick="document.getElementById('restoreFile').click()">Load</button>
+    <button class="btn primary" onclick="openActivity()">+ Add activity</button>
+    <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+  </div>
+</div></header>
+<main>
+  <section class="stats" id="stats"></section>
+  <section class="topgrid">
+    <div class="panel" id="focusPanel">
+      <div class="panel-title"><div><h2>Focus</h2><p>What needs attention today and this week.</p></div><div class="right"><button class="btn small" onclick="openFocusAll()" id="focusToggle">View all</button></div></div>
+      <div class="panel-scroll">
+        <div id="dayDropZone" class="focus-drop-zone" ondragover="allowFocusDrop(event)" ondragleave="leaveFocusDrop(event)" ondrop="dropToFocus('day',event)"><div class="subhead">Day Focus <span id="dayCount"></span><span class="limit">Top 5</span></div><div id="dayFocus" class="focus-grid"></div></div>
+        <div id="weekDropZone" class="focus-drop-zone" ondragover="allowFocusDrop(event)" ondragleave="leaveFocusDrop(event)" ondrop="dropToFocus('week',event)"><div class="subhead">Week Focus <span id="weekCount"></span><select id="weekPriority" class="limit" style="border:0" onchange="setWeekPriority(this.value)"><option value="All">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select><span class="limit">Top 6</span></div><div id="weekFocus" class="focus-grid"></div></div>
+      </div>
+    </div>
+    <div class="panel" id="horizonPanel">
+      <div class="panel-title"><div><h2>Time horizon</h2><p>The same activities, viewed by duration and date.</p></div><div class="right horizon-controls"><button id="monthBtn" class="seg active" onclick="setHorizon('month')">Month</button><button id="yearBtn" class="seg" onclick="setHorizon('year')">Year</button></div></div>
+      <div id="horizon" class="horizon"></div>
+    </div>
+  </section>
+  <div class="section-title"><div><h2>Workstreams</h2><p>Upcoming items by priority and commitment date. Use View all for the complete list.</p></div></div>
+  <section id="workstreams" class="workstreams"></section>
+</main>
+<div class="mycomp-signature" aria-label="MyComp authorship">MyComp V1.5 Cloud RC<br>A. Carrillo JuP1/BPS + CiPilot | Digital Solutions</div>
 
-<div class="container">
+<div class="modal" id="activityModal" aria-hidden="true"><div class="dialog">
+  <div class="dialog-head"><h2 id="activityTitle">Add activity</h2><button onclick="closeActivityAndReturn()">&times;</button></div>
+  <form id="activityForm">
+    <div class="dialog-body"><input type="hidden" id="activityId">
+      <div class="type-switch"><button type="button" id="quickType" class="active" onclick="setEntryType('activity')">Quick activity</button><button type="button" id="projectType" onclick="setEntryType('project')">Project</button></div>
+      <input type="hidden" id="entryType" value="activity">
+      <div class="formgrid" style="margin-top:12px">
+        <div class="field full"><label>Title *</label><input id="name" maxlength="120" required placeholder="What needs to be done?"></div>
+        <div class="field"><label>Workstream *</label><select id="category" required></select></div>
+        <div class="field"><label>Priority</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+        <div class="field"><label>Execution date</label><input id="executionDate" type="date"></div>
+        <div class="field"><label>Commitment date</label><input id="dueDate" type="date"></div>
+        <div class="field" id="projectLinkField"><label>Linked project</label><select id="projectId"><option value="">None</option></select><span class="help">The activity stays visible in Focus and Workstreams without duplication.</span></div>
+        <div class="field"><label>Status</label><select id="status"><option value="active">Active</option><option value="waiting">Waiting</option><option value="completed">Completed</option></select></div>
+        <div class="field"><label>Recurrence</label><select id="recurrence"><option value="none">None</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option></select></div>
+        <div class="field"><label><input id="pinFocus" type="checkbox" style="width:auto;margin-right:6px">Pin to Day Focus</label><span class="help">Keep it visible today even without an execution date.</span></div>
+        <div class="field full"><label>Reusable labels</label><div id="tagPicker" class="tag-picker"></div><span class="help">Create and recolor labels in Manage.</span></div>
+        <div class="field full"><label>Comments / context</label><textarea id="notes" placeholder="Context, expected result, next step, evidence..."></textarea></div>
+        <div class="field full" id="projectGoalField" style="display:none"><label>Project outcome / definition of done</label><textarea id="projectGoal" placeholder="What result means this project is complete?"></textarea></div>
+        <div class="field" id="manualProgressField" style="display:none"><label>Manual progress override (%)</label><input id="manualProgress" type="number" min="0" max="100" placeholder="Auto from linked activities"></div>
+      </div>
+    </div>
+    <div class="dialog-foot"><button type="button" id="deleteActivityBtn" class="btn danger hidden" onclick="deleteCurrent()">Delete</button><button type="button" id="completeActivityBtn" class="btn hidden" onclick="completeCurrent()">Complete</button><button type="button" class="btn" onclick="closeActivityAndReturn()">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</div></div>
 
-<header>
-  <h1>MyComp Cloud</h1>
-  <p>Google Drive Connection Test</p>
-  <small>Alan + CiPilot | Digital Solutions</small>
-</header>
+<div class="modal" id="historyModal" aria-hidden="true"><div class="dialog wide">
+  <div class="dialog-head"><h2>History</h2><button onclick="closeModal('historyModal')">&times;</button></div>
+  <div class="dialog-body">
+    <div class="filters"><input id="historySearch" placeholder="Search completed activities" oninput="renderHistory()"><select id="historyCategory" onchange="renderHistory()"></select><select id="historyPeriod" onchange="renderHistory()"><option value="all">All dates</option><option value="month">This month</option><option value="90">Last 90 days</option></select></div>
+    <div class="table-wrap"><table class="history-table"><thead><tr><th>Activity</th><th>Workstream</th><th>Labels</th><th>Project</th><th>Priority</th><th>Completed</th><th>Action</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+  </div>
+  <div class="dialog-foot"><button class="btn" onclick="closeModal('historyModal')">Close</button></div>
+</div></div>
 
-<div class="card">
+<div class="modal" id="manageModal" aria-hidden="true"><div class="dialog">
+  <div class="dialog-head"><h2>Manage categories and labels</h2><button onclick="closeModal('manageModal')">&times;</button></div>
+  <div class="dialog-body">
+    <div class="tabs"><button id="catTab" class="active" onclick="manageTab('categories')">Categories</button><button id="tagTab" onclick="manageTab('tags')">Reusable labels</button><button id="safeTab" onclick="manageTab('safety')">Data safety</button></div>
+    <div id="categoriesPane"><div id="categoryList"></div><div class="manage-add"><input id="newCategoryName" placeholder="New category"><input id="newCategoryColor" type="color" value="#168aad"><button class="btn primary" onclick="addCategory()">Add</button></div></div>
+    <div id="tagsPane" class="hidden"><div id="tagList"></div><div class="manage-add"><input id="newTagName" placeholder="New reusable label"><input id="newTagColor" type="color" value="#6c3ca7"><button class="btn primary" onclick="addTag()">Add</button></div></div>
+    <div id="safetyPane" class="hidden"><h3 style="margin-top:0">Local data</h3><p>Your data is saved automatically in this browser. JSON backup is the portable recovery copy. Use Save As to protect changes and Load to restore them.</p><p id="safetySummary" class="help"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="exportBackup()">Save As</button><button class="btn" onclick="document.getElementById('restoreFile').click()">Load</button><button class="btn" id="rollbackBtn" onclick="rollbackImport()">Roll back last import</button></div></div>
+  </div>
+  <div class="dialog-foot"><button class="btn" onclick="closeModal('manageModal')">Close</button></div>
+</div></div>
 
-<h2>1. Google Connection</h2>
+<div class="modal" id="projectModal" aria-hidden="true"><div class="dialog wide">
+  <div class="dialog-head"><h2 id="projectDetailTitle">Project</h2><button onclick="closeModal('projectModal')">&times;</button></div>
+  <div class="dialog-body" id="projectDetail"></div>
+  <div class="dialog-foot"><button class="btn" onclick="closeModal('projectModal')">Close</button></div>
+</div></div>
+<div class="modal" id="workstreamModal" aria-hidden="true"><div class="dialog wide">
+  <div class="dialog-head"><h2 id="workstreamDetailTitle">Workstream</h2><button onclick="closeModal('workstreamModal')">&times;</button></div>
+  <div class="dialog-body" id="workstreamDetail"></div>
+  <div class="dialog-foot"><button class="btn" onclick="closeModal('workstreamModal')">Close</button></div>
+</div></div>
+<div class="modal" id="listModal" aria-hidden="true"><div class="dialog wide">
+  <div class="dialog-head"><h2 id="listTitle">Activities</h2><button onclick="closeModal('listModal')">&times;</button></div>
+  <div class="dialog-body">
+    <div class="list-filters"><input id="listSearch" placeholder="Search activities" oninput="renderListTable()"><select id="listPriority" onchange="renderListTable()"><option value="All">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select><select id="listSort" onchange="renderListTable()"><option value="priority">Sort: Priority and date</option><option value="execution">Sort: Execution date</option><option value="commitment">Sort: Commitment date</option><option value="name">Sort: Activity name</option></select></div>
+    <div class="table-wrap"><table class="history-table all-table"><thead><tr><th>Activity</th><th>Focus</th><th>Workstream</th><th>Priority</th><th>Execution</th><th>Commitment</th><th>Project</th><th>Action</th></tr></thead><tbody id="listBody"></tbody></table></div>
+  </div>
+  <div class="dialog-foot"><button class="btn" onclick="closeModal('listModal')">Close</button></div>
+</div></div>
+<div class="modal" id="scheduleModal" aria-hidden="true"><div class="dialog schedule-dialog">
+  <div class="dialog-head"><h2>Schedule activity</h2><button onclick="cancelSchedule()">&times;</button></div>
+  <div class="dialog-body"><p id="schedulePrompt" style="margin-top:0"></p><div class="field"><label>Execution date - next 7 days</label><select id="scheduleDate"></select></div><p class="help">The commitment date will not change.</p></div>
+  <div class="dialog-foot"><button class="btn" onclick="cancelSchedule()">Cancel</button><button class="btn primary" onclick="confirmSchedule()">Confirm</button></div>
+</div></div>
 
-<label for="clientId">OAuth Client ID</label>
+<div class="modal" id="cloudModal" aria-hidden="true"><div class="dialog">
+  <div class="dialog-head"><h2>Google Drive synchronization</h2><button onclick="closeModal('cloudModal')">&times;</button></div>
+  <div class="dialog-body">
+    <div class="cloud-warning"><b>Safe manual synchronization.</b> LocalStorage remains the working copy. Drive is updated only when you press <b>Save to Drive</b>. Always load after connecting on a device.</div>
+    <div class="field full"><label>Google OAuth Client ID (Web application)</label><input id="cloudClientId" autocomplete="off" spellcheck="false" placeholder="000000000000-xxxxx.apps.googleusercontent.com"><span class="help">Use the same Client ID validated in the connection test. Never enter a Client Secret.</span></div>
+    <div id="cloudStatusMessage" class="cloud-status info" role="status" aria-live="polite">Not connected. Your local data is still available.</div>
+    <div class="cloud-actions">
+      <button class="btn primary" id="cloudConnectBtn" onclick="connectCloud()">Connect Google</button>
+      <button class="btn" id="cloudDisconnectBtn" onclick="disconnectCloud()" disabled>Disconnect</button>
+      <button class="btn" id="cloudLoadBtn" onclick="loadCloudFromDrive()" disabled>Load from Drive</button>
+      <button class="btn primary" id="cloudSaveBtn" onclick="saveCloudToDrive()" disabled>Save to Drive</button>
+      <button class="btn" id="cloudCreateBtn" onclick="createCloudCopy()" disabled>Create cloud copy</button>
+    </div>
+    <div id="cloudSummary" class="cloud-summary"></div>
+    <div class="cloud-box" style="margin-top:12px">
+      <h3>Protection rules</h3>
+      <p>• The production file is <code>mycomp_cloud_data_v1.json</code>; the earlier test JSON is never touched.</p>
+      <p>• A Drive load creates a local rollback snapshot before replacing this browser's working copy.</p>
+      <p>• Saving is blocked until this device loads the current Drive version.</p>
+      <p>• Saving is also blocked if Drive changed after the last load.</p>
+      <button class="btn small" id="cloudRollbackBtn" onclick="rollbackCloudLoad()">Undo last cloud load</button>
+    </div>
+  </div>
+  <div class="dialog-foot"><button class="btn" onclick="closeModal('cloudModal')">Close</button></div>
+</div></div>
 
-<input
-  id="clientId"
-  type="text"
-  placeholder="Paste your Google OAuth Client ID"
->
-
-<p class="note">
-Use your OAuth Client ID, never your Client Secret.
-</p>
-
-<button id="connectBtn" onclick="connectGoogle()">
-Connect Google
-</button>
-
-<button
-  id="disconnectBtn"
-  class="secondary"
-  onclick="disconnectGoogle()"
-  disabled>
-Disconnect
-</button>
-
-</div>
-
-<div class="card">
-
-<h2>2. Google Drive Test</h2>
-
-<button id="createBtn" onclick="createJSON()" disabled>
-Create Test JSON
-</button>
-
-<button id="loadBtn" onclick="loadJSON()" disabled>
-Load Data
-</button>
-
-<button id="saveBtn" onclick="saveJSON()" disabled>
-Save Changes
-</button>
-
-<div id="status" role="status" aria-live="polite">
-Not connected
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>3. Test Data</h2>
-
-<pre id="output">
-No data loaded
-</pre>
-
-</div>
-
-<div class="card">
-
-<h3>Test Instructions</h3>
-
-<ol>
-<li>Connect your Google account.</li>
-<li>Create the test JSON.</li>
-<li>Load the data.</li>
-<li>Save changes.</li>
-<li>Open this page on Android.</li>
-<li>Connect and load the same data.</li>
-</ol>
-
-<p class="note">
-This application uses fictional data only.
-MyComp V1.5 remains unchanged.
-</p>
-
-</div>
-
-</div>
-
-<script src="https://accounts.google.com/gsi/client"
-        async defer></script>
-
+<div class="toast" id="toast"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
+'use strict';
+const APP_VERSION='1.5';
+const SCHEMA_VERSION=3;
+const STORAGE_KEY='mycomp_v1_3_data';
+const ROLLBACK_KEY='mycomp_v1_3_rollback';
+const CLOUD_TRACKER_KEY='mycomp_cloud_tracker_v1';
+const CLOUD_ROLLBACK_KEY='mycomp_cloud_rollback_v1';
+const CLOUD_CLIENT_KEY='mycomp_cloud_client_id';
+const CLOUD_FILE_NAME='mycomp_cloud_data_v1.json';
+const CLOUD_SCOPE='https://www.googleapis.com/auth/drive.file';
+const COLORS=['#173f7a','#00a8c8','#a42b93','#43a928','#ea6b2d'];
+const DEFAULT_STATE={
+  schemaVersion:SCHEMA_VERSION,
+  activities:[],
+  categories:[
+    {id:'cat_personal',name:'Personal',color:'#173f7a'},
+    {id:'cat_eduardo',name:'1:1 Eduardo',color:'#00a8c8'},
+    {id:'cat_vero',name:'1:1 Vero',color:'#a42b93'},
+    {id:'cat_bps',name:'BPS',color:'#43a928'},
+    {id:'cat_vs5',name:'VS5',color:'#ea0016'}
+  ],
+  tags:[
+    {id:'tag_followup',name:'Follow-up',color:'#0b5ea8'},
+    {id:'tag_assessment',name:'Assessment',color:'#6c3ca7'}
+  ],
+  meta:{createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),lastBackupAt:null,lastBackupRevision:null,revision:0,lastImportAt:null}
+};
+let state=loadState();
+let cloudTracker=loadCloudTracker();
+let cloudToken='';
+let cloudTokenClient=null;
+let cloudFileId='';
+let cloudRemoteModifiedTime='';
+let cloudFileExists=false;
+let cloudVerified=false;
+let cloudBusy=false;
+let cloudLastError=false;
+let selectedTags=[];
+let horizonMode='month';
+let horizonAnchor=new Date();
+let showAllFocus=false;
+let listMode=null;
+let listCategoryId=null;
+let draggingId=null;
+let dragSource=null;
+let pendingScheduleId=null;
+let activeProjectDetail=null;
+let returnProjectId=null;
+let weekPriority='All';
+const WORKSTREAM_PREVIEW_LIMIT=3; // fallback before adaptive measurement
 
-const SCOPE =
-"https://www.googleapis.com/auth/drive.file";
-
-const FILE_NAME =
-"mycomp_cloud_connection_test.json";
-
-let accessToken = "";
-let tokenClient = null;
-let fileId = "";
-let fileModifiedTime = "";
-let testData = null;
-
-const $ = id => document.getElementById(id);
-
-function showStatus(message) {
-  $("status").textContent = message;
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function uid(prefix='id'){return prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+function dateISO(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function parseDate(s){if(!s)return null;const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)}
+function fmtDate(s){const d=parseDate(s);return d?d.toLocaleDateString(undefined,{month:'short',day:'2-digit',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined}):'-'}
+function fmtDateTime(s){return s?new Date(s).toLocaleString(): 'Never'}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return clone(DEFAULT_STATE);
+    const x=JSON.parse(raw);if(!Array.isArray(x.activities)||!Array.isArray(x.categories))throw Error('Invalid');
+    x.tags=Array.isArray(x.tags)?x.tags:[];x.meta=x.meta||{};x.meta.revision=Number(x.meta.revision||0);return x;
+  }catch(e){console.error(e);return clone(DEFAULT_STATE)}
 }
-
-function updateButtons() {
-
-  const connected = !!accessToken;
-
-  $("connectBtn").disabled = connected;
-  $("disconnectBtn").disabled = !connected;
-
-  $("createBtn").disabled = !connected;
-  $("loadBtn").disabled = !connected;
-
-  $("saveBtn").disabled =
-    !connected || !testData;
+function saveState(markChanged=true){
+  if(markChanged){state.meta.revision=(state.meta.revision||0)+1;state.meta.updatedAt=new Date().toISOString()}
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));renderAll();
 }
-
-function displayData() {
-
-  $("output").textContent = testData
-    ? JSON.stringify(testData, null, 2)
-    : "No data loaded";
-}
-
-function connectGoogle() {
-
-  const clientId =
-    $("clientId").value.trim();
-
-  if (!clientId.endsWith(
-    ".apps.googleusercontent.com"
-  )) {
-    showStatus("Enter a valid OAuth Client ID");
-    return;
+function activeItems(){return state.activities.filter(a=>a.status!=='completed')}
+function completedItems(){return state.activities.filter(a=>a.status==='completed')}
+function categoryOf(id){return state.categories.find(c=>c.id===id)||{name:'Uncategorized',color:'#64748b'}}
+function tagOf(id){return state.tags.find(t=>t.id===id)}
+function projectOf(id){return state.activities.find(a=>a.id===id&&a.kind==='project')}
+function priorityRank(p){return p==='High'?0:p==='Medium'?1:2}
+function sortItems(arr){return [...arr].sort((a,b)=>{
+  const ad=a.dueDate||a.executionDate||'9999-12-31',bd=b.dueDate||b.executionDate||'9999-12-31';
+  return priorityRank(a.priority)-priorityRank(b.priority)||ad.localeCompare(bd)||a.name.localeCompare(b.name)
+})}
+function isOverdue(a){return a.status!=='completed'&&a.dueDate&&a.dueDate<dateISO()}
+function weekEnd(){const d=new Date();d.setDate(d.getDate()+7);return dateISO(d)}
+function monthStart(){const d=new Date();return dateISO(new Date(d.getFullYear(),d.getMonth(),1))}
+function monthEnd(){const d=new Date();return dateISO(new Date(d.getFullYear(),d.getMonth()+1,0))}
+function itemDate(a){return a.executionDate||a.dueDate||''}
+function projectProgress(p){if(p.manualProgress!==null&&p.manualProgress!==''&&Number.isFinite(Number(p.manualProgress)))return Math.max(0,Math.min(100,Number(p.manualProgress)));const kids=state.activities.filter(a=>a.projectId===p.id&&a.kind!=='project');if(!kids.length)return 0;return Math.round(kids.filter(a=>a.status==='completed').length/kids.length*100)}
+function tagsHTML(ids){return (ids||[]).map(id=>tagOf(id)).filter(Boolean).map(t=>`<span class="chip tagchip" style="background:${t.color}">${esc(t.name)}</span>`).join('')}
+function itemCard(a,context='focus'){const c=categoryOf(a.categoryId),p=projectOf(a.projectId),canDrag=a.kind!=='project';return `<article class="task-card ${isOverdue(a)?'overdue':''} ${a.kind==='project'?'drop-project':''}" style="--cat:${c.color}" draggable="${canDrag}" ondragstart="startDrag('${a.id}','${context}',event)" ondragend="endDrag(event)" ondragover="allowItemDrop('${a.id}',event)" ondragleave="leaveItemDrop(event)" ondrop="dropOnItem('${a.id}','${context}',event)" onclick="openItem('${a.id}')"><input class="complete-check" type="checkbox" title="Complete" onclick="event.stopPropagation()" onchange="completeItem('${a.id}')"><button class="open" title="Open item" aria-label="Open item">&gt;</button><h3>${esc(a.name)}</h3><div class="meta"><span class="chip">${esc(c.name)}</span><span class="chip priority-${a.priority.toLowerCase()}">${esc(a.priority)}</span>${itemDate(a)?`<span>${fmtDate(itemDate(a))}</span>`:''}${a.pinFocus?'<span class="chip">Pinned</span>':''}${p?`<span class="chip">Project: ${esc(p.name)}</span>`:''}${tagsHTML(a.tagIds)}</div></article>`}
+function renderStats(){const act=activeItems(),today=dateISO(),ws=weekEnd(),ms=monthStart(),me=monthEnd();const vals=[['Active',act.length],['Today',act.filter(a=>itemDate(a)===today).length],['This week',act.filter(a=>itemDate(a)>=today&&itemDate(a)<=ws).length],['Overdue',act.filter(isOverdue).length],['Completed this month',completedItems().filter(a=>(a.completedAt||'').slice(0,10)>=ms&&(a.completedAt||'').slice(0,10)<=me).length]];document.getElementById('stats').innerHTML=vals.map(v=>`<div class="stat"><label>${v[0]}</label><b>${v[1]}</b></div>`).join('')}
+function focusGroups(){const act=sortItems(activeItems().filter(a=>a.status==='active')),today=dateISO(),end=weekEnd();const day=act.filter(a=>itemDate(a)===today||isOverdue(a)||a.pinFocus);const week=act.filter(a=>itemDate(a)>today&&itemDate(a)<=end&&!day.some(d=>d.id===a.id));return {day,week}}
+function renderFocus(){const groups=focusGroups(),day=groups.day;let week=groups.week;if(weekPriority!=='All')week=week.filter(a=>a.priority===weekPriority);document.getElementById('dayCount').textContent=`(${day.length})`;document.getElementById('weekCount').textContent=`(${week.length})`;const dl=day.slice(0,5),wl=week.slice(0,6);document.getElementById('dayFocus').innerHTML=dl.length?dl.map(a=>itemCard(a,'focus')).join(''):'<div class="empty" style="grid-column:1/-1">Drop an activity here or plan work for today.</div>';document.getElementById('weekFocus').innerHTML=wl.length?wl.map(a=>itemCard(a,'focus')).join(''):'<div class="empty" style="grid-column:1/-1">Drop an activity here to schedule the next 7 days.</div>'}
+function toggleFocusAll(){openFocusAll()}
+function setWeekPriority(v){weekPriority=v;renderFocus()}
+function streamItemHTML(a){const canDrag=a.kind!=='project';return `<div class="stream-item ${a.kind==='project'?'drop-project':''}" data-stream-card draggable="${canDrag}" ondragstart="startDrag('${a.id}','workstream',event)" ondragend="endDrag(event)" ondragover="allowItemDrop('${a.id}',event)" ondragleave="leaveItemDrop(event)" ondrop="dropOnItem('${a.id}','workstream',event)" onclick="openItem('${a.id}')"><b>${esc(a.name)}</b><small>${a.kind==='project'?'Project '+projectProgress(a)+'% | '+(a.priority||'Medium'):(a.priority||'Medium')+(itemDate(a)?' | '+fmtDate(itemDate(a)):'')}${a.projectId?' | Linked':''}</small><button class="open" title="Open item" aria-label="Open item">&gt;</button></div>`}
+function renderWorkstreams(){document.getElementById('workstreams').innerHTML=state.categories.map(c=>{const items=sortItems(activeItems().filter(a=>a.categoryId===c.id));return `<div class="stream" data-category="${c.id}" style="--cat:${c.color}"><div class="stream-head"><h3>${esc(c.name)}</h3><span class="count">${items.length}</span></div><div class="stream-list">${items.length?items.map(streamItemHTML).join(''):'<div class="empty">No pending items</div>'}</div><div class="stream-actions"><button class="view-all" onclick="openWorkstream('${c.id}')">View all (${items.length})</button><button onclick="openActivity(null,'${c.id}')">+ Add</button></div></div>`}).join('');requestAnimationFrame(fitWorkstreams)}
+function fitWorkstreams(){document.querySelectorAll('.stream').forEach(stream=>{const list=stream.querySelector('.stream-list'),cards=[...list.querySelectorAll('[data-stream-card]')],actions=stream.querySelector('.stream-actions'),view=stream.querySelector('.view-all');if(!cards.length){view.hidden=true;actions.classList.add('single');return}cards.forEach(c=>c.hidden=false);const gap=parseFloat(getComputedStyle(list).rowGap)||4,cardHeight=Math.max(32,cards[0].getBoundingClientRect().height),limit=Math.max(1,Math.floor((list.clientHeight+gap)/(cardHeight+gap)));cards.forEach((c,i)=>c.hidden=i>=limit);const hasMore=cards.length>limit;view.hidden=!hasMore;view.textContent=`View all (${cards.length})`;actions.classList.toggle('single',!hasMore)})}
+function openWorkstream(categoryId){listMode='workstream';listCategoryId=categoryId;document.getElementById('listTitle').textContent=categoryOf(categoryId).name+' - all activities';resetListFilters();renderListTable();openModal('listModal')}
+function openFocusAll(){listMode='focus';listCategoryId=null;document.getElementById('listTitle').textContent='Focus - all planned activities';resetListFilters();renderListTable();openModal('listModal')}
+function resetListFilters(){document.getElementById('listSearch').value='';document.getElementById('listPriority').value='All';document.getElementById('listSort').value='priority'}
+function listRows(){if(listMode==='workstream')return activeItems().filter(a=>a.categoryId===listCategoryId).map(a=>({a,focus:''}));const g=focusGroups();return [...g.day.map(a=>({a,focus:'Day'})),...g.week.map(a=>({a,focus:'Week'}))]}
+function renderListTable(){let rows=listRows(),q=(document.getElementById('listSearch').value||'').toLowerCase(),priority=document.getElementById('listPriority').value,sort=document.getElementById('listSort').value;rows=rows.filter(x=>(x.a.name+' '+(x.a.notes||'')).toLowerCase().includes(q)&&(priority==='All'||x.a.priority===priority));const dateSort=key=>(x,y)=>(x.a[key]||'9999-12-31').localeCompare(y.a[key]||'9999-12-31')||x.a.name.localeCompare(y.a.name);if(sort==='name')rows.sort((x,y)=>x.a.name.localeCompare(y.a.name));else if(sort==='execution')rows.sort(dateSort('executionDate'));else if(sort==='commitment')rows.sort(dateSort('dueDate'));else rows.sort((x,y)=>priorityRank(x.a.priority)-priorityRank(y.a.priority)||(x.a.dueDate||x.a.executionDate||'9999-12-31').localeCompare(y.a.dueDate||y.a.executionDate||'9999-12-31'));document.getElementById('listBody').innerHTML=rows.length?rows.map(({a,focus})=>{const c=categoryOf(a.categoryId),p=projectOf(a.projectId),actions=a.kind==='project'?`<button class="btn small" onclick="openProject('${a.id}')">Open</button>`:`<button class="btn small" onclick="moveToday('${a.id}')">Today</button><button class="btn small" onclick="openSchedule('${a.id}')">Week</button><button class="btn small" onclick="openActivity('${a.id}')">Open</button>`;return `<tr><td><b>${esc(a.name)}</b>${a.kind==='project'?'<div class="drag-hint">Project</div>':''}</td><td>${focus||'-'}</td><td><span class="chip" style="border-left:4px solid ${c.color}">${esc(c.name)}</span></td><td>${esc(a.priority||'Medium')}</td><td>${a.executionDate?fmtDate(a.executionDate):'-'}</td><td>${a.dueDate?fmtDate(a.dueDate):'-'}</td><td>${p?esc(p.name):'-'}</td><td><div class="actions">${actions}</div></td></tr>`}).join(''):'<tr><td colspan="8" style="text-align:center;color:#64748b;padding:25px">No activities match the filters.</td></tr>'}
+function startDrag(id,source,event){const a=state.activities.find(x=>x.id===id);if(!a||a.kind==='project'){event.preventDefault();return}draggingId=id;dragSource=source;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',id);event.currentTarget.classList.add('dragging')}
+function endDrag(event){event.currentTarget.classList.remove('dragging');document.querySelectorAll('.drop-ready').forEach(x=>x.classList.remove('drop-ready'));draggingId=null;dragSource=null}
+function draggedId(event){return event.dataTransfer.getData('text/plain')||draggingId}
+function allowFocusDrop(event){if(!draggingId)return;event.preventDefault();event.dataTransfer.dropEffect='move';event.currentTarget.classList.add('drop-ready')}
+function leaveFocusDrop(event){if(!event.currentTarget.contains(event.relatedTarget))event.currentTarget.classList.remove('drop-ready')}
+function dropToFocus(target,event){event.preventDefault();event.stopPropagation();event.currentTarget.classList.remove('drop-ready');const id=draggedId(event),a=state.activities.find(x=>x.id===id);if(!a||a.kind==='project')return;if(target==='day')moveToday(id);else openSchedule(id)}
+function moveToday(id){const a=state.activities.find(x=>x.id===id);if(!a||a.kind==='project')return;a.executionDate=dateISO();a.pinFocus=false;a.updatedAt=new Date().toISOString();saveState();closeModal('listModal');toast('Scheduled for today; Day Focus shows the top 5')}
+function openSchedule(id){const a=state.activities.find(x=>x.id===id);if(!a||a.kind==='project')return;pendingScheduleId=id;document.getElementById('schedulePrompt').textContent=a.name;const sel=document.getElementById('scheduleDate');sel.innerHTML=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);const iso=dateISO(d),label=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});return `<option value="${iso}">${esc(label)}</option>`}).join('');openModal('scheduleModal')}
+function cancelSchedule(){pendingScheduleId=null;closeModal('scheduleModal')}
+function confirmSchedule(){const a=state.activities.find(x=>x.id===pendingScheduleId);if(!a)return cancelSchedule();a.executionDate=document.getElementById('scheduleDate').value;a.pinFocus=false;a.updatedAt=new Date().toISOString();pendingScheduleId=null;saveState();closeModal('scheduleModal');toast('Scheduled within the next 7 days')}
+function allowItemDrop(targetId,event){if(!draggingId||draggingId===targetId)return;event.preventDefault();event.stopPropagation();event.dataTransfer.dropEffect='move';event.currentTarget.classList.add('drop-ready')}
+function leaveItemDrop(event){event.currentTarget.classList.remove('drop-ready')}
+function dropOnItem(targetId,targetContext,event){event.preventDefault();event.stopPropagation();event.currentTarget.classList.remove('drop-ready');const sourceId=draggedId(event),source=state.activities.find(x=>x.id===sourceId),target=state.activities.find(x=>x.id===targetId);if(!source||!target||source.id===target.id||source.kind==='project')return;if(target.kind==='project'){if(source.projectId===target.id)return toast('Activity is already linked to this project');source.projectId=target.id;source.updatedAt=new Date().toISOString();saveState();toast(`Linked to project: ${target.name}`);return}if(targetContext!=='workstream'||dragSource!=='workstream')return;if(!confirm(`Create project from "${target.name}" and link "${source.name}" to it?`))return;target.kind='project';target.projectId='';target.projectGoal=target.projectGoal||target.notes||'';target.manualProgress=null;target.recurrence='none';target.pinFocus=false;target.updatedAt=new Date().toISOString();source.projectId=target.id;source.updatedAt=new Date().toISOString();saveState();toast(`Project created: ${target.name}`)}
+function setHorizon(m){horizonMode=m;document.getElementById('monthBtn').classList.toggle('active',m==='month');document.getElementById('yearBtn').classList.toggle('active',m==='year');renderHorizon()}
+function moveHorizon(direction){if(horizonMode==='month')horizonAnchor=new Date(horizonAnchor.getFullYear(),horizonAnchor.getMonth()+direction,1,12);else horizonAnchor=new Date(horizonAnchor.getFullYear()+direction,0,1,12);renderHorizon()}
+function horizonToday(){horizonAnchor=new Date();renderHorizon()}
+function renderHorizon(){
+  const anchor=new Date(horizonAnchor),box=document.getElementById('horizon');
+  let units,labels,start,end,title;
+  if(horizonMode==='month'){
+    units=new Date(anchor.getFullYear(),anchor.getMonth()+1,0).getDate();
+    labels=Array.from({length:units},(_,i)=>i+1);
+    start=new Date(anchor.getFullYear(),anchor.getMonth(),1,12);
+    end=new Date(anchor.getFullYear(),anchor.getMonth()+1,0,12);
+    title=start.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  }else{
+    units=12;
+    labels=Array.from({length:12},(_,i)=>new Date(2020,i,1).toLocaleDateString(undefined,{month:'short'}));
+    start=new Date(anchor.getFullYear(),0,1,12);
+    end=new Date(anchor.getFullYear(),11,31,12);
+    title=String(anchor.getFullYear());
   }
-
-  if (!window.google?.accounts?.oauth2) {
-    showStatus(
-      "Google Identity Services not loaded. Refresh."
-    );
-    return;
-  }
-
-  tokenClient =
-    google.accounts.oauth2.initTokenClient({
-
-      client_id: clientId,
-
-      scope: SCOPE,
-
-      callback: response => {
-
-        if (response.error) {
-          showStatus(
-            "OAuth error: " + response.error
-          );
-          return;
-        }
-
-        accessToken = response.access_token;
-
-        updateButtons();
-
-        showStatus("Google connected successfully");
-
-      }
-
-    });
-
-  tokenClient.requestAccessToken({
-    prompt: "consent"
+  const items=sortItems(activeItems()).filter(a=>{
+    const s=parseDate(a.executionDate||a.dueDate),e=parseDate(a.dueDate||a.executionDate);
+    if(!(s&&e&&e>=start&&s<=end))return false;
+    if(horizonMode==='year'){
+      const days=Math.max(1,(e-s)/86400000);
+      return a.kind==='project'||days>=14;
+    }
+    return true;
   });
-}
-
-function disconnectGoogle() {
-
-  if (accessToken) {
-
-    google.accounts.oauth2.revoke(
-      accessToken,
-      () => {}
-    );
-
-  }
-
-  accessToken = "";
-  fileId = "";
-  fileModifiedTime = "";
-  testData = null;
-
-  updateButtons();
-  displayData();
-
-  showStatus("Disconnected");
-}
-
-async function driveRequest(url, options = {}) {
-
-  if (!accessToken) {
-    throw new Error("Connect Google first");
-  }
-
-  const headers = new Headers(
-    options.headers || {}
-  );
-
-  headers.set(
-    "Authorization",
-    "Bearer " + accessToken
-  );
-
-  const response = await fetch(url, {
-    ...options,
-    headers
-  });
-
-  if (!response.ok) {
-
-    const text = await response.text();
-
-    if (response.status === 401) {
-      accessToken = "";
-      updateButtons();
+  let chart=`<div class="gantt" style="--units:${units}"><div class="gantt-head"><div class="gantt-label">${title}</div>${labels.map(x=>`<div style="text-align:center">${x}</div>`).join('')}</div>`;
+  if(!items.length)chart+='<div class="gantt-empty">No activities overlap this period. Use the arrows to review another period.</div>';
+  for(const a of items){
+    const s=parseDate(a.executionDate||a.dueDate),e=parseDate(a.dueDate||a.executionDate),c=categoryOf(a.categoryId);
+    const visibleStart=s<start?start:s,visibleEnd=e>end?end:e;
+    let pos,ep;
+    if(horizonMode==='month'){
+      pos=visibleStart.getDate();ep=visibleEnd.getDate();
+    }else{
+      pos=visibleStart.getMonth()+1;ep=visibleEnd.getMonth()+1;
     }
-
-    throw new Error(
-      "Drive error " +
-      response.status +
-      ": " +
-      text.slice(0, 300)
-    );
+    const span=Math.max(1,ep-pos+1),continuesBefore=s<start,continuesAfter=e>end;
+    const visibleName=a.name;
+    const dateRange=`${fmtDate(a.executionDate||a.dueDate)} - ${fmtDate(a.dueDate||a.executionDate)}`;
+    chart+=`<div class="gantt-row" style="--units:${units}" onclick="openItem('${a.id}')"><div class="gantt-label" title="${esc(a.name)} | ${esc(dateRange)}">${a.kind==='project'?'[P] ':''}${esc(a.name)}</div>${Array.from({length:units},()=>'<div class="gantt-cell"></div>').join('')}<div class="gantt-bar ${continuesBefore?'continues-before':''} ${continuesAfter?'continues-after':''}" title="${esc(a.name)} | ${esc(dateRange)}" style="--start:${pos+1};--span:${span};--cat:${c.color}">${esc(visibleName)}</div></div>`;
   }
-
-  return response.json();
+  chart+='</div>';
+  box.innerHTML=`<div class="period-nav"><button class="icon-btn" onclick="moveHorizon(-1)" title="Previous ${horizonMode}" aria-label="Previous ${horizonMode}">&lt;</button><strong>${esc(title)}</strong><button class="icon-btn" onclick="moveHorizon(1)" title="Next ${horizonMode}" aria-label="Next ${horizonMode}">&gt;</button><button class="btn small today" onclick="horizonToday()">Today</button></div><div class="horizon-scroll">${chart}</div>`;
 }
-
-async function findFile() {
-
-  const query =
-    "name = '" +
-    FILE_NAME +
-    "' and trashed = false";
-
-  const url =
-    "https://www.googleapis.com/drive/v3/files" +
-    "?q=" + encodeURIComponent(query) +
-    "&fields=" +
-    encodeURIComponent(
-      "nextPageToken,files(id,name,modifiedTime)"
-    ) +
-    "&page_size=100";
-
-  const result = await driveRequest(url);
-
-  const files = result.files || [];
-
-  if (files.length > 1) {
-    throw new Error(
-      "Multiple test files found. Remove duplicates."
-    );
+function updateBackupIndicator(){const el=document.getElementById('backupIndicator'),title=el.querySelector('.backup-title'),small=document.getElementById('backupTime');el.classList.remove('green','yellow','red');const m=state.meta||{},pending=m.lastBackupRevision!==m.revision;if(!m.lastBackupAt){el.classList.add('red');title.textContent='Backup recommended';small.textContent='No backup yet'}else{const age=Date.now()-new Date(m.lastBackupAt).getTime();if(age>172800000){el.classList.add('red');title.textContent='Backup overdue'}else if(pending){el.classList.add('yellow');title.textContent='Backup pending'}else{el.classList.add('green');title.textContent='Backup current'}small.textContent=fmtDateTime(m.lastBackupAt)}}
+function carryForwardMissedWork(){const today=dateISO();let changed=false;state.activities.forEach(a=>{if(a.status==='active'&&a.executionDate&&a.executionDate<today){a.executionDate=today;a.updatedAt=new Date().toISOString();changed=true}});if(changed){state.meta.revision=(state.meta.revision||0)+1;state.meta.updatedAt=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}}
+function renderAll(){renderStats();renderFocus();renderWorkstreams();renderHorizon();updateBackupIndicator();updateCloudIndicator();populateSelects();if(document.getElementById('listModal').classList.contains('open'))renderListTable()}
+function populateSelects(){const cat=document.getElementById('category'),current=cat.value;cat.innerHTML=state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');if(state.categories.some(c=>c.id===current))cat.value=current;const projects=activeItems().filter(a=>a.kind==='project'),ps=document.getElementById('projectId'),pv=ps.value;ps.innerHTML='<option value="">None</option>'+projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(projects.some(p=>p.id===pv))ps.value=pv}
+function setEntryType(type){document.getElementById('entryType').value=type;document.getElementById('quickType').classList.toggle('active',type==='activity');document.getElementById('projectType').classList.toggle('active',type==='project');document.getElementById('projectGoalField').style.display=type==='project'?'flex':'none';document.getElementById('manualProgressField').style.display=type==='project'?'flex':'none';document.getElementById('projectLinkField').style.display=type==='project'?'none':'flex'}
+function renderTagPicker(){document.getElementById('tagPicker').innerHTML=state.tags.length?state.tags.map(t=>`<button type="button" class="tag-option ${selectedTags.includes(t.id)?'selected':''}" style="background:${t.color}" onclick="toggleTag('${t.id}')">${esc(t.name)}</button>`).join(''):'<span class="help">No reusable labels yet. Create one in Manage.</span>'}
+function toggleTag(id){selectedTags=selectedTags.includes(id)?selectedTags.filter(x=>x!==id):[...selectedTags,id];renderTagPicker()}
+function openActivity(id=null,categoryId=null,projectId=null){
+  const a=id?state.activities.find(x=>x.id===id):null,projectModal=document.getElementById('projectModal');
+  if(projectModal.classList.contains('open')){
+    returnProjectId=projectId||a?.projectId||(a?.kind==='project'?a.id:null)||activeProjectDetail;
+    closeModal('projectModal');
+  }else returnProjectId=null;
+  document.getElementById('activityForm').reset();document.getElementById('activityId').value=a?.id||'';document.getElementById('activityTitle').textContent=a?'Edit item':'Add activity';setEntryType(a?.kind||'activity');document.getElementById('name').value=a?.name||'';document.getElementById('category').value=a?.categoryId||categoryId||state.categories[0]?.id||'';document.getElementById('priority').value=a?.priority||'Medium';document.getElementById('executionDate').value=a?.executionDate||'';document.getElementById('dueDate').value=a?.dueDate||'';document.getElementById('projectId').value=a?.projectId||projectId||'';document.getElementById('status').value=a?.status||'active';document.getElementById('recurrence').value=a?.recurrence||'none';document.getElementById('pinFocus').checked=Boolean(a?.pinFocus);document.getElementById('notes').value=a?.notes||'';document.getElementById('projectGoal').value=a?.projectGoal||'';document.getElementById('manualProgress').value=a?.manualProgress??'';selectedTags=[...(a?.tagIds||[])];renderTagPicker();document.getElementById('deleteActivityBtn').classList.toggle('hidden',!a);document.getElementById('completeActivityBtn').classList.toggle('hidden',!a||a.status==='completed');openModal('activityModal');setTimeout(()=>document.getElementById('name').focus(),50)
+}
+function openItem(id){const a=state.activities.find(x=>x.id===id);if(!a)return;if(a.kind==='project')openProject(id);else openActivity(id)}
+function closeActivityAndReturn(){const projectId=returnProjectId;returnProjectId=null;closeModal('activityModal');if(projectId&&projectOf(projectId))openProject(projectId)}
+document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('activityId').value,existing=state.activities.find(a=>a.id===id),kind=document.getElementById('entryType').value,status=document.getElementById('status').value;const manual=document.getElementById('manualProgress').value;const item={id:id||uid(kind==='project'?'prj':'act'),kind,name:document.getElementById('name').value.trim(),categoryId:document.getElementById('category').value,priority:document.getElementById('priority').value,executionDate:document.getElementById('executionDate').value,dueDate:document.getElementById('dueDate').value,projectId:kind==='project'?'':document.getElementById('projectId').value,status,recurrence:document.getElementById('recurrence').value,pinFocus:document.getElementById('pinFocus').checked,tagIds:[...selectedTags],notes:document.getElementById('notes').value.trim(),projectGoal:kind==='project'?document.getElementById('projectGoal').value.trim():'',manualProgress:kind==='project'&&manual!==''?Number(manual):null,createdAt:existing?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),completedAt:status==='completed'?(existing?.completedAt||new Date().toISOString()):null,categorySnapshot:existing?.categorySnapshot||null};if(!item.name)return;if(existing)state.activities[state.activities.indexOf(existing)]=item;else state.activities.push(item);saveState();closeActivityAndReturn();toast(existing?'Item updated':'Item added')})
+function deleteCurrent(){const id=document.getElementById('activityId').value,a=state.activities.find(x=>x.id===id);if(!a)return;if(a.kind==='project'&&state.activities.some(x=>x.projectId===id)){if(!confirm('Delete this project? Linked activities will remain and become unlinked.'))return;state.activities.forEach(x=>{if(x.projectId===id)x.projectId=''})}else if(!confirm('Delete this item permanently?'))return;state.activities=state.activities.filter(x=>x.id!==id);saveState();closeActivityAndReturn();toast('Item deleted')}
+function completeCurrent(){const id=document.getElementById('activityId').value;if(id){completeItem(id);closeActivityAndReturn()}}
+function nextRecurringDate(value,rule){if(!value)return '';const d=parseDate(value);if(rule==='daily')d.setDate(d.getDate()+1);if(rule==='weekly')d.setDate(d.getDate()+7);if(rule==='biweekly')d.setDate(d.getDate()+14);if(rule==='monthly')d.setMonth(d.getMonth()+1);return dateISO(d)}
+function completeItem(id){const a=state.activities.find(x=>x.id===id);if(!a||a.status==='completed')return;a.status='completed';a.completedAt=new Date().toISOString();const c=categoryOf(a.categoryId);a.categorySnapshot={name:c.name,color:c.color};a.updatedAt=new Date().toISOString();if(a.kind==='activity'&&a.recurrence&&a.recurrence!=='none'){const next=clone(a);next.id=uid('act');next.status='active';next.completedAt=null;next.categorySnapshot=null;next.createdAt=new Date().toISOString();next.updatedAt=next.createdAt;next.executionDate=nextRecurringDate(a.executionDate||dateISO(),a.recurrence);next.dueDate=nextRecurringDate(a.dueDate||a.executionDate||dateISO(),a.recurrence);state.activities.push(next)}saveState();if(activeProjectDetail)openProject(activeProjectDetail);toast(a.recurrence&&a.recurrence!=='none'?'Completed; next recurrence created':'Completed and moved to History')}
+function reactivateItem(id){const a=state.activities.find(x=>x.id===id);if(!a)return;a.status='active';a.completedAt=null;a.updatedAt=new Date().toISOString();saveState();renderHistory();toast('Activity reactivated')}
+function openHistory(){populateHistoryCategories();renderHistory();openModal('historyModal')}
+function populateHistoryCategories(){const s=document.getElementById('historyCategory'),v=s.value;s.innerHTML='<option value="all">All workstreams</option>'+state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');s.value=[...s.options].some(o=>o.value===v)?v:'all'}
+function renderHistory(){const q=(document.getElementById('historySearch')?.value||'').toLowerCase(),cat=document.getElementById('historyCategory')?.value||'all',period=document.getElementById('historyPeriod')?.value||'all';let items=completedItems().filter(a=>(a.name+' '+(a.notes||'')).toLowerCase().includes(q)&&(cat==='all'||a.categoryId===cat));if(period==='month')items=items.filter(a=>(a.completedAt||'').slice(0,7)===dateISO().slice(0,7));if(period==='90'){const cut=Date.now()-90*86400000;items=items.filter(a=>new Date(a.completedAt).getTime()>=cut)}items.sort((a,b)=>(b.completedAt||'').localeCompare(a.completedAt||''));document.getElementById('historyBody').innerHTML=items.length?items.map(a=>{const live=categoryOf(a.categoryId),c=a.categorySnapshot||live,p=projectOf(a.projectId);return `<tr><td><b>${esc(a.name)}</b></td><td><span class="chip" style="border-left:4px solid ${c.color}">${esc(c.name)}</span></td><td>${tagsHTML(a.tagIds)||'-'}</td><td>${p?esc(p.name):'-'}</td><td>${esc(a.priority||'Medium')}</td><td>${fmtDateTime(a.completedAt)}</td><td><button class="btn small" onclick="reactivateItem('${a.id}')">Reactivate</button> <button class="btn small" onclick="openActivity('${a.id}')">Open</button></td></tr>`}).join(''):'<tr><td colspan="7" style="text-align:center;color:#64748b;padding:25px">No completed activities match the filters.</td></tr>'}
+function openProject(id){const p=projectOf(id);if(!p)return;activeProjectDetail=id;const kids=sortItems(state.activities.filter(a=>a.projectId===id&&a.kind!=='project')),done=kids.filter(a=>a.status==='completed').length,pct=projectProgress(p),c=categoryOf(p.categoryId);document.getElementById('projectDetailTitle').textContent=p.name;document.getElementById('projectDetail').innerHTML=`<div class="project-summary"><div><div class="meta"><span class="chip" style="border-left:4px solid ${c.color}">${esc(c.name)}</span><span class="chip priority-${p.priority.toLowerCase()}">${p.priority}</span>${tagsHTML(p.tagIds)}</div><p>${esc(p.projectGoal||p.notes||'No outcome defined.')}</p><small class="help">${p.executionDate?fmtDate(p.executionDate):'No start date'} - ${p.dueDate?fmtDate(p.dueDate):'No commitment date'}</small></div><div><b>${pct}% complete</b><div class="progress" style="--pct:${pct}%"><span></span></div><small class="help">${done} of ${kids.length} linked activities</small></div></div><div class="linked-head"><h3>Linked activities</h3><button class="btn small primary" onclick="openActivity(null,'${p.categoryId}','${p.id}')">+ Add to project</button></div><div class="linked-list">${kids.length?kids.map(a=>`<div class="linked-item ${a.status==='completed'?'done':''}"><input type="checkbox" ${a.status==='completed'?'checked':''} onchange="${a.status==='completed'?`reactivateItem('${a.id}')`:`completeItem('${a.id}')`}"><div><b>${esc(a.name)}</b><div class="meta"><span>${a.priority}</span>${itemDate(a)?`<span>${fmtDate(itemDate(a))}</span>`:''}${tagsHTML(a.tagIds)}</div></div><button class="btn small" onclick="openActivity('${a.id}')">Open</button></div>`).join(''):'<div class="empty">No linked activities yet.</div>'}</div><div class="project-actions"><button class="btn primary" onclick="openActivity(null,'${p.categoryId}','${p.id}')">Add linked activity</button><button class="btn" onclick="openActivity('${p.id}')">Edit project</button>${p.status!=='completed'?`<button class="btn" onclick="completeItem('${p.id}');closeModal('projectModal')">Complete project</button>`:''}</div>`;openModal('projectModal')}
+function openManage(){renderManage();manageTab('categories');openModal('manageModal')}
+function manageTab(tab){['categories','tags','safety'].forEach(x=>{document.getElementById(x+'Pane').classList.toggle('hidden',x!==tab)});document.getElementById('catTab').classList.toggle('active',tab==='categories');document.getElementById('tagTab').classList.toggle('active',tab==='tags');document.getElementById('safeTab').classList.toggle('active',tab==='safety');document.getElementById('safetySummary').textContent=`${state.activities.length} records | Updated ${fmtDateTime(state.meta.updatedAt)} | Last backup ${fmtDateTime(state.meta.lastBackupAt)}`;document.getElementById('rollbackBtn').disabled=!localStorage.getItem(ROLLBACK_KEY)}
+function renderManage(){document.getElementById('categoryList').innerHTML=state.categories.map(c=>`<div class="category-row"><span class="swatch" style="--color:${c.color}"></span><input value="${esc(c.name)}" onchange="updateCategory('${c.id}','name',this.value)" style="border:0;padding:6px"><input type="color" value="${c.color}" onchange="updateCategory('${c.id}','color',this.value)"><button class="btn small danger" onclick="removeCategory('${c.id}')">Remove</button></div>`).join('');document.getElementById('tagList').innerHTML=state.tags.length?state.tags.map(t=>`<div class="tag-row"><span class="swatch" style="--color:${t.color}"></span><input value="${esc(t.name)}" onchange="updateTag('${t.id}','name',this.value)" style="border:0;padding:6px"><input type="color" value="${t.color}" onchange="updateTag('${t.id}','color',this.value)"><button class="btn small danger" onclick="removeTag('${t.id}')">Remove</button></div>`).join(''):'<div class="empty">No reusable labels yet.</div>'}
+function addCategory(){const n=document.getElementById('newCategoryName').value.trim();if(!n)return;state.categories.push({id:uid('cat'),name:n,color:document.getElementById('newCategoryColor').value});document.getElementById('newCategoryName').value='';saveState();renderManage();toast('Category added')}
+function updateCategory(id,key,val){const c=categoryOf(id);c[key]=val;saveState();renderManage()}
+function removeCategory(id){if(state.categories.length<=1)return toast('Keep at least one category');if(state.activities.some(a=>a.categoryId===id))return toast('Move or delete items in this category first');state.categories=state.categories.filter(c=>c.id!==id);saveState();renderManage()}
+function addTag(){const n=document.getElementById('newTagName').value.trim();if(!n)return;state.tags.push({id:uid('tag'),name:n,color:document.getElementById('newTagColor').value});document.getElementById('newTagName').value='';saveState();renderManage();toast('Reusable label added')}
+function updateTag(id,key,val){const t=tagOf(id);if(t)t[key]=val;saveState();renderManage()}
+function removeTag(id){state.tags=state.tags.filter(t=>t.id!==id);state.activities.forEach(a=>a.tagIds=(a.tagIds||[]).filter(x=>x!==id));saveState();renderManage()}
+async function checksum(text){const data=new TextEncoder().encode(text);if(crypto.subtle){const h=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}let h=0;for(const ch of text)h=((h<<5)-h)+ch.charCodeAt(0)|0;return 'fallback-'+Math.abs(h)}
+async function saveJSON(obj,name){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  if(typeof window.showSaveFilePicker==='function'){
+    try{
+      const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'MyComp JSON backup',accept:{'application/json':['.json']}}]});
+      const writable=await handle.createWritable();await writable.write(blob);await writable.close();return 'saved';
+    }catch(err){if(err?.name==='AbortError')return 'cancelled';console.warn('Save As unavailable; using browser download.',err)}
   }
-
-  return files[0] || null;
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return 'downloaded';
 }
+async function exportBackup(){const snapshot=clone(state);snapshot.meta.lastBackupAt=new Date().toISOString();snapshot.meta.lastBackupRevision=snapshot.meta.revision;const payload=JSON.stringify(snapshot);const backup={product:'MyComp',appVersion:APP_VERSION,schemaVersion:SCHEMA_VERSION,exportedAt:snapshot.meta.lastBackupAt,counts:{activities:snapshot.activities.length,categories:snapshot.categories.length,tags:snapshot.tags.length},checksum:await checksum(payload),data:snapshot};const result=await saveJSON(backup,`MyComp_Backup_${dateISO()}_${new Date().toTimeString().slice(0,5).replace(':','')}.json`);if(result==='cancelled')return toast('Save As canceled');state.meta.lastBackupAt=snapshot.meta.lastBackupAt;state.meta.lastBackupRevision=state.meta.revision;saveState(false);toast(result==='saved'?'Backup saved with Save As':'Backup downloaded - Edge controls the destination')}
+document.getElementById('backupIndicator').addEventListener('click',exportBackup);
+document.getElementById('restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const raw=await file.text(),b=JSON.parse(raw),d=b.data||b;if(!Array.isArray(d.activities)||!Array.isArray(d.categories)||!d.meta)throw Error('Required data is missing');if(b.schemaVersion&&b.schemaVersion>SCHEMA_VERSION)throw Error('This backup needs a newer MyComp version');if(b.checksum){const actual=await checksum(JSON.stringify(d));if(actual!==b.checksum)throw Error('Checksum mismatch. The backup may be incomplete or altered.')}const ids=d.activities.map(x=>x.id);if(new Set(ids).size!==ids.length)throw Error('Duplicate activity IDs found');if(!confirm(`Load ${d.activities.length} records and ${d.categories.length} categories? A rollback snapshot will be created.`))return;localStorage.setItem(ROLLBACK_KEY,JSON.stringify(state));state=d;state.schemaVersion=SCHEMA_VERSION;state.tags=Array.isArray(state.tags)?state.tags:[];state.meta.lastImportAt=new Date().toISOString();state.meta.revision=(state.meta.revision||0)+1;state.meta.updatedAt=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));renderAll();closeModal('manageModal');toast('Backup loaded successfully')}catch(err){alert('Load rejected: '+err.message)}})
+function rollbackImport(){const raw=localStorage.getItem(ROLLBACK_KEY);if(!raw)return toast('No rollback snapshot available');if(!confirm('Return to the data from before the last import?'))return;state=JSON.parse(raw);state.meta.revision=(state.meta.revision||0)+1;state.meta.updatedAt=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));localStorage.removeItem(ROLLBACK_KEY);renderAll();renderManage();toast('Import rolled back')}
 
-async function getMetadata(id) {
 
-  return driveRequest(
-    "https://www.googleapis.com/drive/v3/files/" +
-    encodeURIComponent(id) +
-    "?fields=id,name,modifiedTime"
-  );
+/* ---------- Google Drive manual synchronization ---------- */
+function loadCloudTracker(){
+  try{
+    const x=JSON.parse(localStorage.getItem(CLOUD_TRACKER_KEY)||'{}');
+    return {lastSyncedRevision:Number.isFinite(Number(x.lastSyncedRevision))?Number(x.lastSyncedRevision):null,lastSyncedAt:x.lastSyncedAt||null,fileId:x.fileId||'',modifiedTime:x.modifiedTime||''};
+  }catch(e){return {lastSyncedRevision:null,lastSyncedAt:null,fileId:'',modifiedTime:''}}
 }
-
-function createSampleData() {
-
-  return {
-
-    app: "MyComp Cloud Connection Test",
-
-    version: 1,
-
-    activities: [
-
-      {
-        id: 1,
-        title: "Test Activity 1",
-        status: "Pending"
-      },
-
-      {
-        id: 2,
-        title: "Test Activity 2",
-        status: "Completed"
-      }
-
-    ]
-
-  };
+function persistCloudTracker(){localStorage.setItem(CLOUD_TRACKER_KEY,JSON.stringify(cloudTracker))}
+function validCloudClient(s){return /^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(s)}
+function localCloudPending(){return cloudTracker.lastSyncedRevision===null||Number(state.meta?.revision||0)!==Number(cloudTracker.lastSyncedRevision)}
+function setCloudStatus(message,type='info'){
+  const box=document.getElementById('cloudStatusMessage');
+  if(!box)return;box.textContent=message;box.className='cloud-status '+type;cloudLastError=type==='error';updateCloudIndicator();
 }
-
-async function createJSON() {
-
-  try {
-
-    showStatus("Checking Google Drive...");
-
-    const existing = await findFile();
-
-    if (existing) {
-
-      showStatus(
-        "Test JSON already exists. Loading..."
-      );
-
-      await loadJSON();
-      return;
-    }
-
-    const sample = createSampleData();
-
-    const boundary =
-      "mycomp_boundary_" +
-      Math.random().toString(36).slice(2);
-
-    const metadata = {
-      name: FILE_NAME,
-      mimeType: "application/json"
-    };
-
-    const body =
-      "--" + boundary + "\r\n" +
-      "Content-Type: application/json; charset=UTF-8\r\n\r\n" +
-      JSON.stringify(metadata) + "\r\n" +
-      "--" + boundary + "\r\n" +
-      "Content-Type: application/json; charset=UTF-8\r\n\r\n" +
-      JSON.stringify(sample) + "\r\n" +
-      "--" + boundary + "--";
-
-    const result = await driveRequest(
-      "https://www.googleapis.com/upload/drive/v3/files" +
-      "?uploadType=multipart&fields=id,name,modifiedTime",
-      {
-        method: "POST",
-
-        headers: {
-          "Content-Type":
-            "multipart/related; boundary=" + boundary
-        },
-
-        body
-      }
-    );
-
-    fileId = result.id;
-    fileModifiedTime = result.modifiedTime;
-    testData = sample;
-
-    displayData();
-    updateButtons();
-
-    showStatus("Test JSON created successfully");
-
-  } catch (error) {
-
-    showStatus(error.message);
-    console.error(error);
-
+function updateCloudIndicator(){
+  const el=document.getElementById('cloudIndicator');if(!el)return;
+  const title=el.querySelector('.cloud-title'),small=document.getElementById('cloudTime');
+  el.classList.remove('green','yellow','red','gray','blue');
+  const pending=localCloudPending();
+  if(cloudLastError){el.classList.add('red');title.textContent='Cloud error';small.textContent='Open for details'}
+  else if(!cloudToken){el.classList.add(pending&&cloudTracker.lastSyncedAt?'yellow':'gray');title.textContent=pending&&cloudTracker.lastSyncedAt?'Cloud pending':'Cloud disconnected';small.textContent=pending&&cloudTracker.lastSyncedAt?'Reconnect to save':(cloudTracker.lastSyncedAt?fmtDateTime(cloudTracker.lastSyncedAt):'Connect Google')}
+  else if(!cloudFileExists){el.classList.add('blue');title.textContent='Cloud ready';small.textContent='Create cloud copy'}
+  else if(!cloudVerified){el.classList.add('yellow');title.textContent='Load required';small.textContent='Drive file found'}
+  else if(pending){el.classList.add('yellow');title.textContent='Cloud pending';small.textContent='Save to Drive'}
+  else{el.classList.add('green');title.textContent='Cloud synced';small.textContent=fmtDateTime(cloudTracker.lastSyncedAt)}
+  updateCloudControls();
+}
+function updateCloudControls(){
+  const ids=['cloudConnectBtn','cloudDisconnectBtn','cloudLoadBtn','cloudSaveBtn','cloudCreateBtn'];if(!ids.every(id=>document.getElementById(id)))return;
+  document.getElementById('cloudConnectBtn').disabled=!!cloudToken||cloudBusy;
+  document.getElementById('cloudDisconnectBtn').disabled=!cloudToken||cloudBusy;
+  document.getElementById('cloudLoadBtn').disabled=!cloudToken||cloudBusy||!cloudFileExists;
+  document.getElementById('cloudSaveBtn').disabled=!cloudToken||cloudBusy||!cloudFileExists||!cloudVerified||!localCloudPending();
+  document.getElementById('cloudCreateBtn').disabled=!cloudToken||cloudBusy||cloudFileExists;
+  document.getElementById('cloudRollbackBtn').disabled=!localStorage.getItem(CLOUD_ROLLBACK_KEY)||cloudBusy;
+  const summary=document.getElementById('cloudSummary');
+  if(summary)summary.innerHTML=`<div><b>Local working copy</b><span>${state.activities.length} records · revision ${Number(state.meta?.revision||0)}</span></div><div><b>Google session</b><span>${cloudToken?'Connected':'Disconnected'}</span></div><div><b>Drive file</b><span>${cloudFileExists?CLOUD_FILE_NAME:'Not created yet'}</span></div><div><b>Last confirmed sync</b><span>${cloudTracker.lastSyncedAt?fmtDateTime(cloudTracker.lastSyncedAt):'Never'}</span></div>`;
+}
+function openCloud(){
+  document.getElementById('cloudClientId').value=localStorage.getItem(CLOUD_CLIENT_KEY)||'';
+  updateCloudIndicator();
+  if(!cloudToken)setCloudStatus('Not connected. Local data remains available in this browser.','info');
+  openModal('cloudModal');
+}
+function setCloudBusy(value){cloudBusy=value;updateCloudIndicator()}
+async function cloudApi(url,options={}){
+  if(!cloudToken)throw Error('Connect Google first.');
+  const headers=new Headers(options.headers||{});headers.set('Authorization','Bearer '+cloudToken);
+  const response=await fetch(url,{...options,headers});
+  if(!response.ok){
+    const body=await response.text();
+    if(response.status===401){cloudToken='';cloudVerified=false;updateCloudIndicator();throw Error('Google session expired. Connect again, then load from Drive.')}
+    throw Error('Drive HTTP '+response.status+': '+body.slice(0,320));
   }
+  return response.status===204?null:response.json();
 }
-
-async function loadJSON() {
-
-  try {
-
-    showStatus("Loading data from Drive...");
-
-    const file = await findFile();
-
-    if (!file) {
-
-      showStatus(
-        "No test JSON found. Create it first."
-      );
-
-      return;
-    }
-
-    fileId = file.id;
-
-    const response = await fetch(
-      "https://www.googleapis.com/drive/v3/files/" +
-      encodeURIComponent(fileId) +
-      "?alt=media",
-      {
-        headers: {
-          Authorization: "Bearer " + accessToken
-        }
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(
-        "Unable to load JSON: " + response.status
-      );
-    }
-
-    const loaded = await response.json();
-
-    if (
-      loaded.app !== "MyComp Cloud Connection Test" ||
-      !Array.isArray(loaded.activities)
-    ) {
-      throw new Error("Unexpected JSON format");
-    }
-
-    testData = loaded;
-
-    const metadata = await getMetadata(fileId);
-
-    fileModifiedTime = metadata.modifiedTime;
-
-    displayData();
-    updateButtons();
-
-    showStatus("Data loaded successfully from Drive");
-
-  } catch (error) {
-
-    showStatus(error.message);
-    console.error(error);
-
+async function findCloudFile(){
+  const q="name = '"+CLOUD_FILE_NAME.replace(/'/g,"\\'")+"' and trashed = false";
+  const url='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&spaces=drive&fields='+encodeURIComponent('files(id,name,modifiedTime,size)')+'&page_size=100';
+  const result=await cloudApi(url),files=result.files||[];
+  if(files.length>1)throw Error('More than one production cloud file exists. Keep one '+CLOUD_FILE_NAME+' before continuing.');
+  return files[0]||null;
+}
+async function cloudMetadata(id){return cloudApi('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?fields=id,name,modifiedTime,size')}
+async function discoverCloudFile(){
+  const file=await findCloudFile();
+  cloudFileExists=!!file;cloudFileId=file?.id||'';cloudRemoteModifiedTime=file?.modifiedTime||'';cloudVerified=false;
+  if(file){
+    const unchanged=cloudTracker.fileId===file.id&&cloudTracker.modifiedTime===file.modifiedTime&&!!cloudTracker.lastSyncedAt;
+    cloudVerified=unchanged;
+    if(unchanged)setCloudStatus(localCloudPending()?'Drive is unchanged since the last confirmed sync. Your local changes are ready to save.':'Drive is unchanged and this working copy is synchronized.','success');
+    else setCloudStatus('Drive has a version that this session has not verified. Load from Drive before saving.','warning');
   }
+  else setCloudStatus('No production cloud file exists yet. Create the first cloud copy from this local working copy.','info');
+  updateCloudIndicator();
 }
-
-async function saveJSON() {
-
-  try {
-
-    if (!testData || !fileId) {
-      throw new Error("Load data first");
-    }
-
-    showStatus("Checking remote version...");
-
-    const remote = await getMetadata(fileId);
-
-    if (remote.modifiedTime !== fileModifiedTime) {
-
-      showStatus(
-        "A newer version exists in Drive. " +
-        "Load Data before saving."
-      );
-
-      return;
-    }
-
-    const updated =
-      JSON.parse(JSON.stringify(testData));
-
-    const activity = updated.activities[0];
-
-    activity.status =
-      activity.status === "Pending"
-        ? "Completed"
-        : "Pending";
-
-    updated.updatedAt =
-      new Date().toISOString();
-
-    await driveRequest(
-      "https://www.googleapis.com/upload/drive/v3/files/" +
-      encodeURIComponent(fileId) +
-      "?uploadType=media",
-      {
-        method: "PATCH",
-
-        headers: {
-          "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify(updated)
-      }
-    );
-
-    testData = updated;
-
-    const metadata = await getMetadata(fileId);
-
-    fileModifiedTime = metadata.modifiedTime;
-
-    displayData();
-
-    showStatus(
-      "Changes saved successfully: " +
-      activity.status
-    );
-
-  } catch (error) {
-
-    showStatus(error.message);
-    console.error(error);
-
-  }
+function connectCloud(){
+  const clientId=document.getElementById('cloudClientId').value.trim();
+  if(!validCloudClient(clientId))return setCloudStatus('Enter the OAuth Client ID for the Web application.','error');
+  localStorage.setItem(CLOUD_CLIENT_KEY,clientId);
+  if(!window.google?.accounts?.oauth2)return setCloudStatus('Google Identity Services has not loaded. Refresh the page and try again.','error');
+  cloudTokenClient=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:CLOUD_SCOPE,callback:async response=>{
+    if(response.error)return setCloudStatus('Google OAuth: '+response.error,'error');
+    cloudToken=response.access_token;cloudLastError=false;setCloudBusy(true);
+    try{await discoverCloudFile()}catch(error){setCloudStatus(error.message,'error')}finally{setCloudBusy(false)}
+  }});
+  setCloudStatus('Opening Google authorization…','info');
+  cloudTokenClient.requestAccessToken({prompt:'consent'});
 }
+function disconnectCloud(){
+  if(cloudToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(cloudToken,()=>{});
+  cloudToken='';cloudFileId='';cloudRemoteModifiedTime='';cloudFileExists=false;cloudVerified=false;cloudLastError=false;
+  setCloudStatus('Disconnected. Local data remains available in this browser.','info');updateCloudIndicator();
+}
+function cloudMultipart(metadata,payload){
+  const boundary='mycomp_cloud_'+Math.random().toString(36).slice(2);
+  const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(payload)+'\r\n--'+boundary+'--';
+  return {body,contentType:'multipart/related; boundary='+boundary};
+}
+async function buildCloudPayload(){
+  const snapshot=clone(state),payloadText=JSON.stringify(snapshot);
+  return {product:'MyComp',appVersion:APP_VERSION,schemaVersion:SCHEMA_VERSION,cloudFormatVersion:1,savedAt:new Date().toISOString(),counts:{activities:snapshot.activities.length,categories:snapshot.categories.length,tags:(snapshot.tags||[]).length},checksum:await checksum(payloadText),data:snapshot};
+}
+async function validateCloudPayload(value){
+  if(!value||typeof value!=='object')throw Error('Drive file is not a valid MyComp object.');
+  if(value.product&&value.product!=='MyComp')throw Error('Drive file belongs to another application.');
+  const data=value.data||value;
+  if(!Array.isArray(data.activities)||!Array.isArray(data.categories)||!data.meta)throw Error('Drive file is missing required MyComp data.');
+  const version=Number(value.schemaVersion||data.schemaVersion||0);if(version>SCHEMA_VERSION)throw Error('This Drive file needs a newer MyComp version.');
+  const activityIds=data.activities.map(x=>x.id),categoryIds=data.categories.map(x=>x.id);
+  if(new Set(activityIds).size!==activityIds.length)throw Error('Duplicate activity IDs were found in Drive.');
+  if(new Set(categoryIds).size!==categoryIds.length)throw Error('Duplicate category IDs were found in Drive.');
+  if(value.checksum){const actual=await checksum(JSON.stringify(data));if(actual!==value.checksum)throw Error('Drive checksum mismatch. The file may be incomplete or altered.')}
+  const clean=clone(data);clean.schemaVersion=SCHEMA_VERSION;clean.tags=Array.isArray(clean.tags)?clean.tags:[];clean.meta=clean.meta||{};clean.meta.revision=Number(clean.meta.revision||0);return clean;
+}
+async function createCloudCopy(){
+  if(!cloudToken)return setCloudStatus('Connect Google first.','error');
+  if(cloudFileExists)return setCloudStatus('The production cloud file already exists. Load it instead.','warning');
+  if(!confirm(`Create ${CLOUD_FILE_NAME} with ${state.activities.length} local records? This does not delete the local working copy.`))return;
+  setCloudBusy(true);setCloudStatus('Creating protected cloud copy…','info');
+  try{
+    const existing=await findCloudFile();if(existing){cloudFileExists=true;cloudFileId=existing.id;cloudRemoteModifiedTime=existing.modifiedTime;cloudVerified=false;throw Error('A Drive file appeared before creation. Load it to avoid overwriting.')}
+    const payload=await buildCloudPayload(),multipart=cloudMultipart({name:CLOUD_FILE_NAME,mimeType:'application/json'},payload);
+    const result=await cloudApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime',{method:'POST',headers:{'Content-Type':multipart.contentType},body:multipart.body});
+    cloudFileExists=true;cloudFileId=result.id;cloudRemoteModifiedTime=result.modifiedTime;cloudVerified=true;
+    cloudTracker={lastSyncedRevision:Number(state.meta?.revision||0),lastSyncedAt:new Date().toISOString(),fileId:result.id,modifiedTime:result.modifiedTime};persistCloudTracker();
+    setCloudStatus('Cloud copy created and confirmed. You can now use Load and Save to Drive.','success');toast('First cloud copy created');
+  }catch(error){setCloudStatus(error.message,'error')}finally{setCloudBusy(false)}
+}
+async function loadCloudFromDrive(){
+  if(!cloudToken||!cloudFileExists||!cloudFileId)return setCloudStatus('Connect Google and locate the Drive file first.','error');
+  const pendingNote=localCloudPending()?' You have local pending changes; they will be preserved in the rollback snapshot.':'';
+  if(!confirm('Load the Drive version into this browser? A local rollback snapshot will be created first.'+pendingNote))return;
+  setCloudBusy(true);setCloudStatus('Reading and validating Drive data…','info');
+  try{
+    const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(cloudFileId)+'?alt=media',{headers:{Authorization:'Bearer '+cloudToken}});
+    if(response.status===401){cloudToken='';cloudVerified=false;throw Error('Google session expired. Connect again.')}
+    if(!response.ok)throw Error('Unable to read Drive JSON: HTTP '+response.status);
+    const value=await response.json(),incoming=await validateCloudPayload(value),metadata=await cloudMetadata(cloudFileId);
+    localStorage.setItem(CLOUD_ROLLBACK_KEY,JSON.stringify(state));
+    state=incoming;localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    cloudRemoteModifiedTime=metadata.modifiedTime;cloudVerified=true;
+    cloudTracker={lastSyncedRevision:Number(state.meta?.revision||0),lastSyncedAt:new Date().toISOString(),fileId:cloudFileId,modifiedTime:metadata.modifiedTime};persistCloudTracker();
+    renderAll();setCloudStatus(`Drive loaded safely: ${state.activities.length} records and ${state.categories.length} workstreams. Rollback is available.`,'success');
+    toast('Drive data loaded');
+  }catch(error){setCloudStatus(error.message,'error')}finally{setCloudBusy(false)}
+}
+async function saveCloudToDrive(){
+  if(!cloudToken||!cloudFileId||!cloudFileExists)return setCloudStatus('Connect and load the Drive file first.','error');
+  if(!cloudVerified)return setCloudStatus('Load from Drive on this device before saving.','warning');
+  if(!localCloudPending())return setCloudStatus('No local changes are waiting to be saved.','info');
+  setCloudBusy(true);setCloudStatus('Checking Drive for newer changes…','info');
+  try{
+    const remote=await cloudMetadata(cloudFileId);
+    if(remote.modifiedTime!==cloudRemoteModifiedTime){cloudVerified=false;setCloudStatus('Drive changed after your last load. Nothing was overwritten. Load from Drive, review, then save again.','warning');return}
+    const payload=await buildCloudPayload();
+    await cloudApi('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(cloudFileId)+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const confirmed=await cloudMetadata(cloudFileId);cloudRemoteModifiedTime=confirmed.modifiedTime;cloudVerified=true;
+    cloudTracker={lastSyncedRevision:Number(state.meta?.revision||0),lastSyncedAt:new Date().toISOString(),fileId:cloudFileId,modifiedTime:confirmed.modifiedTime};persistCloudTracker();
+    setCloudStatus(`Saved and confirmed in Drive: ${state.activities.length} records.`,'success');toast('Cloud save confirmed');
+  }catch(error){setCloudStatus(error.message,'error')}finally{setCloudBusy(false)}
+}
+function rollbackCloudLoad(){
+  const raw=localStorage.getItem(CLOUD_ROLLBACK_KEY);if(!raw)return setCloudStatus('No cloud-load rollback is available.','info');
+  if(!confirm('Restore the local working copy from before the last Drive load? This will become a pending local change.'))return;
+  try{state=JSON.parse(raw);state.meta=state.meta||{};state.meta.revision=Math.max(Number(state.meta.revision||0)+1,Number(cloudTracker.lastSyncedRevision||0)+1);state.meta.updatedAt=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));localStorage.removeItem(CLOUD_ROLLBACK_KEY);renderAll();setCloudStatus('Previous local working copy restored. Save to Drive only after reviewing it.','warning');toast('Cloud load rolled back')}catch(error){setCloudStatus('Rollback failed: '+error.message,'error')}
+}
+/* ---------- End Google Drive synchronization ---------- */
 
-updateButtons();
-
+function openModal(id){document.querySelectorAll('.modal.open').forEach(m=>{if(m.id!==id)closeModal(m.id)});const m=document.getElementById(id);m.classList.add('open');m.setAttribute('aria-hidden','false')}
+function closeModal(id){const m=document.getElementById(id);m.classList.remove('open');m.setAttribute('aria-hidden','true');if(id==='projectModal')activeProjectDetail=null}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m){if(m.id==='activityModal')closeActivityAndReturn();else closeModal(m.id)}}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=[...document.querySelectorAll('.modal.open')].pop();if(m){if(m.id==='activityModal')closeActivityAndReturn();else closeModal(m.id)}}});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2600)}
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fitWorkstreams,120)});
+carryForwardMissedWork();
+renderAll();
 </script>
-
 </body>
 </html>
