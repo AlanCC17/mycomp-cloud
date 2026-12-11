@@ -160,10 +160,10 @@ main{width:100%;height:100%;max-width:1500px;margin:0 auto;padding:12px 18px 22p
     <div id="cloudSummary" class="cloud-summary"></div>
     <div class="cloud-box" style="margin-top:12px">
       <h3>Protection rules</h3>
-      <p>• The production file is <code>mycomp_cloud_data_v1.json</code>; the earlier test JSON is never touched.</p>
-      <p>• A Drive load creates a local rollback snapshot before replacing this browser's working copy.</p>
-      <p>• Saving is blocked until this device loads the current Drive version.</p>
-      <p>• Saving is also blocked if Drive changed after the last load.</p>
+      <p>â€¢ The production file is <code>mycomp_cloud_data_v1.json</code>; the earlier test JSON is never touched.</p>
+      <p>â€¢ A Drive load creates a local rollback snapshot before replacing this browser's working copy.</p>
+      <p>â€¢ Saving is blocked until this device loads the current Drive version.</p>
+      <p>â€¢ Saving is also blocked if Drive changed after the last load.</p>
       <button class="btn small" id="cloudRollbackBtn" onclick="rollbackCloudLoad()">Undo last cloud load</button>
     </div>
   </div>
@@ -422,7 +422,7 @@ function updateCloudControls(){
   document.getElementById('cloudCreateBtn').disabled=!cloudToken||cloudBusy||cloudFileExists;
   document.getElementById('cloudRollbackBtn').disabled=!localStorage.getItem(CLOUD_ROLLBACK_KEY)||cloudBusy;
   const summary=document.getElementById('cloudSummary');
-  if(summary)summary.innerHTML=`<div><b>Local working copy</b><span>${state.activities.length} records · revision ${Number(state.meta?.revision||0)}</span></div><div><b>Google session</b><span>${cloudToken?'Connected':'Disconnected'}</span></div><div><b>Drive file</b><span>${cloudFileExists?CLOUD_FILE_NAME:'Not created yet'}</span></div><div><b>Last confirmed sync</b><span>${cloudTracker.lastSyncedAt?fmtDateTime(cloudTracker.lastSyncedAt):'Never'}</span></div>`;
+  if(summary)summary.innerHTML=`<div><b>Local working copy</b><span>${state.activities.length} records Â· revision ${Number(state.meta?.revision||0)}</span></div><div><b>Google session</b><span>${cloudToken?'Connected':'Disconnected'}</span></div><div><b>Drive file</b><span>${cloudFileExists?CLOUD_FILE_NAME:'Not created yet'}</span></div><div><b>Last confirmed sync</b><span>${cloudTracker.lastSyncedAt?fmtDateTime(cloudTracker.lastSyncedAt):'Never'}</span></div>`;
 }
 function openCloud(){
   document.getElementById('cloudClientId').value=localStorage.getItem(CLOUD_CLIENT_KEY)||'';
@@ -472,7 +472,7 @@ function connectCloud(){
     cloudToken=response.access_token;cloudLastError=false;setCloudBusy(true);
     try{await discoverCloudFile()}catch(error){setCloudStatus(error.message,'error')}finally{setCloudBusy(false)}
   }});
-  setCloudStatus('Opening Google authorization…','info');
+  setCloudStatus('Opening Google authorizationâ€¦','info');
   cloudTokenClient.requestAccessToken({prompt:'consent'});
 }
 function disconnectCloud(){
@@ -505,7 +505,7 @@ async function createCloudCopy(){
   if(!cloudToken)return setCloudStatus('Connect Google first.','error');
   if(cloudFileExists)return setCloudStatus('The production cloud file already exists. Load it instead.','warning');
   if(!confirm(`Create ${CLOUD_FILE_NAME} with ${state.activities.length} local records? This does not delete the local working copy.`))return;
-  setCloudBusy(true);setCloudStatus('Creating protected cloud copy…','info');
+  setCloudBusy(true);setCloudStatus('Creating protected cloud copyâ€¦','info');
   try{
     const existing=await findCloudFile();if(existing){cloudFileExists=true;cloudFileId=existing.id;cloudRemoteModifiedTime=existing.modifiedTime;cloudVerified=false;throw Error('A Drive file appeared before creation. Load it to avoid overwriting.')}
     const payload=await buildCloudPayload(),multipart=cloudMultipart({name:CLOUD_FILE_NAME,mimeType:'application/json'},payload);
@@ -519,7 +519,7 @@ async function loadCloudFromDrive(){
   if(!cloudToken||!cloudFileExists||!cloudFileId)return setCloudStatus('Connect Google and locate the Drive file first.','error');
   const pendingNote=localCloudPending()?' You have local pending changes; they will be preserved in the rollback snapshot.':'';
   if(!confirm('Load the Drive version into this browser? A local rollback snapshot will be created first.'+pendingNote))return;
-  setCloudBusy(true);setCloudStatus('Reading and validating Drive data…','info');
+  setCloudBusy(true);setCloudStatus('Reading and validating Drive dataâ€¦','info');
   try{
     const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(cloudFileId)+'?alt=media',{headers:{Authorization:'Bearer '+cloudToken}});
     if(response.status===401){cloudToken='';cloudVerified=false;throw Error('Google session expired. Connect again.')}
@@ -537,7 +537,7 @@ async function saveCloudToDrive(){
   if(!cloudToken||!cloudFileId||!cloudFileExists)return setCloudStatus('Connect and load the Drive file first.','error');
   if(!cloudVerified)return setCloudStatus('Load from Drive on this device before saving.','warning');
   if(!localCloudPending())return setCloudStatus('No local changes are waiting to be saved.','info');
-  setCloudBusy(true);setCloudStatus('Checking Drive for newer changes…','info');
+  setCloudBusy(true);setCloudStatus('Checking Drive for newer changesâ€¦','info');
   try{
     const remote=await cloudMetadata(cloudFileId);
     if(remote.modifiedTime!==cloudRemoteModifiedTime){cloudVerified=false;setCloudStatus('Drive changed after your last load. Nothing was overwritten. Load from Drive, review, then save again.','warning');return}
